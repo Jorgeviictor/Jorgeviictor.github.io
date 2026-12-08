@@ -3,7 +3,6 @@
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- entrance on scroll ---------- */
   var rv = document.querySelectorAll(".rv");
   if (reduceMotion || !("IntersectionObserver" in window)) {
     rv.forEach(function (el) { el.classList.add("in"); });
@@ -19,7 +18,6 @@
     rv.forEach(function (el) { io.observe(el); });
   }
 
-  /* ---------- legend: picking a classification isolates it on the map ---------- */
   var map = document.querySelector(".map-svg");
   var legendBtns = document.querySelectorAll(".lg");
   legendBtns.forEach(function (btn) {
@@ -35,10 +33,9 @@
     });
   });
 
-  /* ---------- language: suggest, never redirect ---------- */
   var KEY = "pv-lang-choice";
   function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-  function write(v) { try { localStorage.setItem(KEY, v); } catch (e) { /* private window */ } }
+  function write(v) { try { localStorage.setItem(KEY, v); } catch (e) { } }
 
   document.querySelectorAll(".langs a").forEach(function (a) {
     a.addEventListener("click", function () { write(a.getAttribute("hreflang")); });
@@ -78,11 +75,6 @@
   }
 })();
 
-/* ============================================================
-   "Pegar visão", literally. Everything below is built here, so the page
-   still reads complete with JS off. Texts come from the app's ARB files.
-   Maps and reports are illustrative: no real places, always labelled.
-   ============================================================ */
 (function () {
   "use strict";
 
@@ -130,20 +122,17 @@
     if (parent) parent.appendChild(e);
     return e;
   }
-  /* The same three icons the legend uses, so word, icon and line always agree */
   function iconOf(zone) {
     var s = document.querySelector(".lg-" + zone + " .lg-icon svg");
     return s ? s.cloneNode(true) : document.createElementNS(NS, "svg");
   }
 
-  /* ---------- hero: a lens over the night map ---------- */
   (function lens() {
     var hero = document.querySelector(".hero");
     if (!hero) return;
     var noteText = document.querySelector(".map-note");
     var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-    /* Fixed seed: same drawing on every visit and in every language */
     var seed = 7;
     function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
     function blob(cx, cy, r) {
@@ -208,12 +197,8 @@
 
     var W = 0, H = 0, R = 110, x = 0, y = 0, tx = 0, ty = 0, raf = null, last = 0, sweeping = false, shown = null;
 
-    /* at rest the lens always shows "Circulação livre": the page opens calm,
-       never on the strongest classification */
     function rest() {
       var wantX = W * (W >= 900 ? 0.55 : 0.76), wantY = W >= 900 ? H * 0.24 : R + 8;
-      /* narrow screens show a slice of the map: slide it so a "livre" zone
-         sits in the free corner, instead of the lens covering the text */
       if (W < 900) {
         var first = zones.filter(function (z) { return z.zone === "livre"; })[1].path.getBBox();
         var sc = Math.max(W / 1600, H / 900);
@@ -267,7 +252,6 @@
     }
     function tick(now) {
       var dt = Math.min(48, now - last); last = now;
-      /* critically damped follow: interruptible, no bounce */
       var f = reduce ? 1 : 1 - Math.exp(-dt / 90);
       x += (tx - x) * f; y += (ty - y) * f;
       paint();
@@ -285,7 +269,6 @@
     measure();
     if (reduce) { rest(); x = tx; y = ty; paint(); }
     else {
-      /* the page's single orchestrated moment: the lens crosses the map once */
       var fromX = W * 0.08, fromY = H * 0.82, t0 = performance.now(), DUR = 2200;
       rest();
       var endX = tx, endY = ty;
@@ -303,7 +286,6 @@
       wake();
     }
     if (fine) hero.addEventListener("pointermove", goTo);
-    /* tap, not drag: the hero must keep scrolling on a phone */
     hero.addEventListener("pointerup", function (e) {
       if (e.pointerType !== "mouse" && !e.target.closest("a,button")) goTo(e);
     });
@@ -311,7 +293,6 @@
     window.addEventListener("resize", function () { measure(); rest(); wake(); });
   })();
 
-  /* ---------- the map: walk a route, watch the classification change ---------- */
   (function simulator() {
     var map = document.querySelector(".map-svg");
     var figure = document.querySelector(".map-figure");
@@ -345,7 +326,6 @@
       return { t: r.t, i: i, armed: true, el: g };
     });
 
-    /* overlays, in the language picked for the app */
     screen.classList.add("sim-screen");
     var status = el("div", "sim-status");
     status.setAttribute("role", "status");
@@ -363,7 +343,6 @@
     toast.appendChild(bar);
     [status, banner, toast].forEach(function (n) { screen.appendChild(n); });
 
-    /* the slider is the real, accessible control; dragging the dot drives it */
     var walk = el("label", "sim-walk");
     walk.appendChild(el("span", "", ui.walk));
     var range = document.createElement("input");
@@ -434,7 +413,6 @@
       r.el.classList.add("is-on");
       renderToast();
       toast.classList.add("is-on");
-      /* the point of a report: it expires by itself, in front of you */
       barAnim = bar.animate([{ transform: "scaleX(1)" }, { transform: "scaleX(0)" }], { duration: 6000, easing: "linear", fill: "forwards" });
       barAnim.onfinish = hideToast;
     }
@@ -466,7 +444,6 @@
       }
       REPORTS.forEach(function (r) {
         var d = Math.abs(t - r.t);
-        /* offline, reports are not current truth (invariant 6): none arrive */
         if (d < 0.025 && r.armed && !offline) { r.armed = false; fire(r); }
         else if (d > 0.07) r.armed = true;
       });
@@ -488,8 +465,6 @@
       var pt = map.createSVGPoint();
       pt.x = e.clientX; pt.y = e.clientY;
       pt = pt.matrixTransform(ctm.inverse());
-      /* nearest point along the route, staying close to where the dot is, so
-         the dot never jumps to another stretch where the route passes nearby */
       var best = t, bestD = Infinity;
       for (var i = 0; i < SAMPLES.length; i++) {
         var u = i / 160;
@@ -525,7 +500,6 @@
     renderStatus();
     window.addEventListener("resize", function () { setT(t); });
 
-    /* phones: the legend sits below the map, so a tap brings the map back into view */
     Object.keys(legendBtns).forEach(function (z) {
       legendBtns[z].addEventListener("click", function () {
         var r = screen.getBoundingClientRect();
@@ -533,7 +507,6 @@
       });
     });
 
-    /* once, on arrival: the dot walks a little, so it is clear it can be moved */
     if (!reduce && "IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (entries) {
         if (!entries[0].isIntersecting) return;
@@ -552,13 +525,6 @@
   })();
 })();
 
-/* ============================================================
-   Rio itself: the hills, a phone you can really tap, a day told by the
-   scroll and the waves of the promenade. Built here, so the page is still
-   complete with JS off; reduced motion keeps the static three steps.
-   Texts reuse what the page already says, in its own language, whenever
-   they can; itinerary and place names come from the app's approved seeds.
-   ============================================================ */
 (function () {
   "use strict";
 
@@ -613,7 +579,6 @@
   };
   var t = T[lang] || T.pt;
 
-  /* Hill outlines only: Dois Irmãos, Corcovado (no statue) and Sugarloaf with Urca */
   var HILLS = {
     back: "M0 300V215C150 190 300 215 430 185S700 175 860 150S1180 175 1330 150S1500 170 1600 160V300Z",
     far: "M380 300C470 270 560 220 640 170C690 130 715 70 745 60C770 58 790 110 830 150C900 200 1000 235 1120 265L1300 300Z",
@@ -633,7 +598,6 @@
     return s;
   }
 
-  /* ---------- hero: the hills, an entrance, a phone that leans ---------- */
   (function hero() {
     var h = document.querySelector(".hero");
     if (!h) return;
@@ -666,7 +630,6 @@
       });
       h.addEventListener("pointerleave", function () { mx = 0; my = 0; wake(); });
     }
-    /* the hills sink slower than the page as it scrolls away */
     window.addEventListener("scroll", function () {
       if (window.scrollY > 1400) return;
       if (Math.abs(window.scrollY - scrollY0) < 2) return;
@@ -675,7 +638,6 @@
     }, { passive: true });
   })();
 
-  /* ---------- the phone in the hero really opens ---------- */
   (function phoneApp() {
     var screen = document.querySelector(".hero .screen");
     var tiles = document.querySelector(".hero .tiles");
@@ -735,7 +697,6 @@
     });
   })();
 
-  /* ---------- a day in Rio, told by the scroll ---------- */
   (function story() {
     var como = document.getElementById("como");
     var steps = como && como.querySelector(".steps");
@@ -747,7 +708,6 @@
     function fromCard(i) {
       return { h: cards[i].querySelector("h3").textContent, p: cards[i].querySelector("p").textContent };
     }
-    /* every scene's words are already on this page, translated */
     var SCENES = [
       { h: stepItems[0].querySelector("h3").textContent, p: stepItems[0].querySelector("p").textContent, screen: "map" },
       { h: stepItems[1].querySelector("h3").textContent, p: stepItems[1].querySelector("p").textContent, screen: "map" },
@@ -761,7 +721,6 @@
     var stage = el("div", "story-stage");
     wrap.appendChild(stage);
 
-    /* the sky: crossfaded layers, so the scroll only touches opacity */
     var SKIES = ["sky-morning", "sky-noon", "sky-late", "sky-dusk", "sky-night"];
     var skyEls = SKIES.map(function (c) { var d = el("div", "story-sky " + c); stage.appendChild(d); return d; });
     var stars = el("div", "story-stars");
@@ -802,7 +761,6 @@
     });
     inner.appendChild(column);
 
-    /* the phone: a copy of the page's map plus two simple screens */
     var phone = el("div", "phone story-phone");
     var scr = el("div", "screen sim-screen");
     phone.appendChild(scr);
@@ -849,13 +807,11 @@
     var scrEv = listScreen(fromCard(2).h, t.ev, t.sample);
     var scrRest = listScreen(fromCard(3).h, t.rest);
 
-    /* the three steps stay for screen readers and search; the story is the visual */
     wrap.setAttribute("aria-hidden", "true");
     steps.classList.add("steps-as-story");
     var heading = como.querySelector("h2");
     if (heading) heading.textContent = t.dayTitle;
     como.classList.add("has-story");
-    /* full-bleed: out of the section's .wrap */
     como.appendChild(wrap);
 
     var LEN = trail.getTotalLength();
@@ -887,10 +843,8 @@
       var n = SCENES.length;
       var a = clamp(Math.floor(p * n), 0, n - 1);
 
-      /* sky: each layer fades in over the previous */
       var pos = p * (SKIES.length - 1);
       skyEls.forEach(function (s, i) { s.style.opacity = i === 0 ? 1 : smooth(i - 1 + 0.15, i - 0.15, pos); });
-      /* sun and moon cross on an arc: transform only */
       var w = stage.clientWidth, hh = stage.clientHeight;
       var sunP = clamp(p / 0.7, 0, 1);
       sun.style.transform = "translate3d(" + (w * (0.1 + sunP * 0.8)).toFixed(1) + "px," + (hh * (0.72 - Math.sin(sunP * Math.PI) * 0.62)).toFixed(1) + "px,0)";
@@ -901,19 +855,16 @@
       stars.style.opacity = smooth(0.66, 0.85, p);
       lights.style.opacity = smooth(0.55, 0.72, p);
 
-      /* the clock runs with the scroll, 08:00 to 00:30, in steps of five minutes */
       var mins = 480 + Math.round(p * 990 / 5) * 5;
       var clock = (Math.floor(mins / 60) % 24 < 10 ? "0" : "") + (Math.floor(mins / 60) % 24) + ":" + (mins % 60 < 10 ? "0" : "") + (mins % 60);
       if (clock !== shownClock) { shownClock = clock; timeEl.textContent = clock; }
       stage.classList.toggle("is-night", p > 0.56);
       railFill.style.transform = "scaleX(" + p.toFixed(3) + ")";
       hsNight.style.opacity = smooth(0.5, 0.8, p);
-      /* the light on the water follows whichever is in the sky */
       var gx = p < 0.68 ? 0.1 + clamp(p / 0.7, 0, 1) * 0.8 : 0.14 + moonP * 0.4;
       glint.style.transform = "translate3d(" + (w * gx).toFixed(1) + "px,0,0)";
       glint.classList.toggle("is-moon", p >= 0.68);
 
-      /* the walker covers the route during the first two scenes */
       var walk = clamp(p / (2 / n), 0, 1);
       var at = trail.getPointAtLength(walk * LEN);
       me.setAttribute("transform", "translate(" + at.x.toFixed(1) + " " + at.y.toFixed(1) + ")");
@@ -932,7 +883,6 @@
         for (var i = 0; i < zonePaths.length; i++) { if (zonePaths[i].p.isPointInFill(pt)) { f = zonePaths[i].z; break; } }
         setChip(f);
       }
-      /* a report arrives and runs out while you scroll past it */
       var rep = (p - 0.24) / 0.14;
       toast.classList.toggle("is-on", rep > 0 && rep < 1);
       bar.style.transform = "scaleX(" + clamp(1 - rep, 0, 1).toFixed(3) + ")";
@@ -955,13 +905,11 @@
     render();
   })();
 
-  /* ---------- the promenade's waves: black and white stone, moving with the scroll ---------- */
   (function waves() {
     var f = document.querySelector(".band.final");
     if (!f) return;
     var band = el("div", "waves");
     band.setAttribute("aria-hidden", "true");
-    /* two identical periods side by side, so sliding by half loops seamlessly */
     var W = 1600, H = 200, N = 7, A = 22, P = 400;
     var s = svg("svg", { viewBox: "0 0 " + W * 2 + " " + H, preserveAspectRatio: "none" }, band);
     function edge(y0, phase, reverse) {
@@ -982,7 +930,6 @@
       ticking = false;
       var r = band.getBoundingClientRect();
       if (r.bottom < -50 || r.top > window.innerHeight + 50) return;
-      /* walk along the promenade as you scroll: half the svg is one full loop */
       var shift = (window.scrollY * 0.12) % (band.clientWidth);
       s.style.transform = "translate3d(" + (-shift).toFixed(1) + "px,0,0)";
     }
@@ -990,7 +937,6 @@
     draw();
   })();
 
-  /* ---------- the page closes at night, on the same hills ---------- */
   (function closing() {
     var f = document.querySelector(".band.final");
     if (!f) return;
@@ -1002,7 +948,6 @@
     f.insertBefore(dots, h.nextSibling);
   })();
 
-  /* ---------- the same word, in four languages, lights up together ---------- */
   (function tongues() {
     var cols = [].slice.call(document.querySelectorAll(".tongue ul"));
     if (!cols.length) return;

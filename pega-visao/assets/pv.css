@@ -1,9 +1,4 @@
-/* ============================================================
-   Pega Visão — landing page ("Maré Editorial")
-   Tokens mirror lib/core/tokens.dart in the app. Safety colours
-   (livre / atencao / guia) carry meaning and are never decoration.
-   Smallest text on the page is 16px, as in the app.
-   ============================================================ */
+
 
 :root {
   color-scheme: dark;
@@ -35,7 +30,6 @@
   --mapa-agua: #0E1D24;
   --mapa-rua: #2C4550;
 
-  /* names the shared cookie notice reads */
   --bg-elevated: var(--sup1);
   --bg-elevated-2: var(--sup2);
   --fg: var(--texto);
@@ -129,7 +123,6 @@ svg { display: block; }
   .btn-ghost:hover { border-color: var(--marca); color: var(--marca); }
 }
 
-/* ---------- top bar ---------- */
 .topbar {
   position: sticky; top: 0; z-index: 30;
   background: color-mix(in srgb, var(--fundo) 88%, transparent);
@@ -161,8 +154,6 @@ svg { display: block; }
   color: var(--texto2); font: inherit; font-size: 1.3rem; line-height: 1; cursor: pointer;
 }
 
-/* "under construction" stays on screen: part of the sticky header. Brand colour,
-   never the amber/red safety colours, which carry another meaning */
 .build-bar { padding: 0.4rem clamp(1.25rem, 4vw, 2.5rem); background: var(--marca); color: var(--na-marca); text-align: center; line-height: 1.35; }
 .build-bar strong { font-weight: 800; }
 .build-pill {
@@ -171,7 +162,6 @@ svg { display: block; }
   color: var(--marca); font-size: 1.15rem; font-weight: 800;
 }
 
-/* ---------- hero ---------- */
 .hero { padding-block: clamp(3rem, 7vw, 5.5rem) clamp(3.5rem, 7vw, 6rem); }
 .hero .wrap { display: grid; gap: clamp(2.5rem, 6vw, 4.5rem); align-items: center; }
 @media (min-width: 900px) { .hero .wrap { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); } }
@@ -186,7 +176,6 @@ html[lang="zh-CN"] .hero h1 { letter-spacing: 0; line-height: 1.15; }
 .store-chip { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.3rem 0.8rem; border: 1px solid var(--divisor); border-radius: 8px; }
 .store-chip svg { width: 18px; height: 18px; fill: currentColor; }
 
-/* the app, drawn in HTML so its labels translate with the page */
 .phone {
   width: min(100%, 322px); margin-inline: auto; padding: 10px;
   background: var(--sup3); border: 1px solid var(--contorno); border-radius: 36px;
@@ -205,7 +194,7 @@ html[lang="zh-CN"] .hero h1 { letter-spacing: 0; line-height: 1.15; }
 .tile svg { width: 24px; height: 24px; color: var(--c); fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .tile-main { background: var(--marca); border-color: var(--marca); color: var(--na-marca); }
 .tile-main svg { color: var(--na-marca); }
-/* ---------- sections ---------- */
+
 .band { padding-block: clamp(3.5rem, 8vw, 6.5rem); border-top: 1px solid var(--divisor); }
 .band-alt { background: var(--sup1); }
 .head { max-width: 44rem; margin-bottom: clamp(2rem, 5vw, 3.25rem); }
@@ -213,7 +202,6 @@ h2 { font-size: clamp(2rem, 1.5rem + 2.2vw, 3.1rem); font-weight: 800; line-heig
 html[lang="zh-CN"] h2 { letter-spacing: 0; line-height: 1.25; }
 .lede { margin-top: 1rem; font-size: clamp(1.1rem, 1rem + 0.3vw, 1.25rem); color: var(--texto2); }
 
-/* glossary entry */
 .entry { display: grid; gap: 1.5rem 4rem; }
 @media (min-width: 860px) { .entry { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; } }
 .entry-term { font-size: clamp(2.6rem, 1.7rem + 4.4vw, 5rem); font-weight: 800; line-height: 1; letter-spacing: -0.025em; }
@@ -221,10 +209,9 @@ html[lang="zh-CN"] h2 { letter-spacing: 0; line-height: 1.25; }
 .entry-def { font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem); line-height: 1.5; }
 .entry-def small { display: block; margin-top: 1rem; font-size: 1.0625rem; color: var(--texto2); }
 
-/* map + legend */
 .map-grid { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
 @media (min-width: 900px) { .map-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); } }
-/* phones: taller map, since it now carries the route and its messages */
+
 @media (max-width: 899px) {
   .map-figure .map-svg { height: 300px; }
   .map-figure .phone { border-radius: 26px; }
@@ -268,7 +255,6 @@ html[lang="zh-CN"] h2 { letter-spacing: 0; line-height: 1.25; }
 .legend-note { margin-top: 0.4rem; color: var(--texto2); }
 @media (hover: hover) and (pointer: fine) { .lg:hover { border-color: var(--contorno); } .lg[aria-pressed="true"]:hover { border-color: var(--c); } }
 
-/* the app's sections */
 .bento { display: grid; gap: 0.9rem; }
 @media (min-width: 640px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 980px) { .bento { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -286,7 +272,6 @@ html[lang="zh-CN"] h2 { letter-spacing: 0; line-height: 1.25; }
 @media (min-width: 640px) { .card-main { grid-column: span 2; } }
 @media (min-width: 980px) { .card-main { grid-row: span 2; } .card-wide { grid-column: span 4; } }
 
-/* three steps */
 .steps { display: grid; gap: 1rem; counter-reset: step; }
 @media (min-width: 820px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); } }
 .steps li { counter-increment: step; padding-top: 1.2rem; border-top: 2px solid var(--marca); }
@@ -294,7 +279,6 @@ html[lang="zh-CN"] h2 { letter-spacing: 0; line-height: 1.25; }
 .steps h3 { font-size: 1.3rem; font-weight: 700; line-height: 1.25; margin-bottom: 0.45rem; }
 .steps p { color: var(--texto2); }
 
-/* free + pass */
 .plans { display: grid; gap: 1rem; }
 @media (min-width: 820px) { .plans { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
 .plan { padding: clamp(1.5rem, 3vw, 2.25rem); border: 1px solid var(--divisor); border-radius: 20px; background: var(--fundo); }
@@ -305,7 +289,6 @@ html[lang="zh-CN"] h2 { letter-spacing: 0; line-height: 1.25; }
 .plan li svg { width: 22px; height: 22px; margin-top: 3px; fill: none; stroke: var(--marca); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .plan-free { border: 2px solid var(--marca); }
 
-/* four languages */
 .tongues { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); }
 .tongue { padding: 1.25rem 1.35rem; border: 1px solid var(--divisor); border-radius: 16px; background: var(--fundo); }
 .tongue[aria-current="true"] { border: 2px solid var(--marca); }
@@ -313,7 +296,6 @@ html[lang="zh-CN"] h2 { letter-spacing: 0; line-height: 1.25; }
 .tongue li { padding-block: 0.32rem; border-top: 1px solid var(--divisor); }
 .tongue a { display: inline-flex; align-items: center; min-height: 48px; margin-top: 0.35rem; color: var(--marca); font-weight: 700; }
 
-/* notice */
 .notice { padding: clamp(1.5rem, 3vw, 2.25rem); border: 1px solid var(--contorno); border-radius: 20px; }
 .notice h2 { font-size: clamp(1.5rem, 1.3rem + 1vw, 2rem); margin-bottom: 0.8rem; }
 .notice p { max-width: 62ch; color: var(--texto2); }
@@ -324,7 +306,6 @@ html[lang="zh-CN"] h2 { letter-spacing: 0; line-height: 1.25; }
 }
 .sos strong { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 
-/* questions */
 .faq { max-width: 50rem; }
 .faq details { border-top: 1px solid var(--divisor); }
 .faq details:last-child { border-bottom: 1px solid var(--divisor); }
@@ -337,20 +318,17 @@ html[lang="zh-CN"] h2 { letter-spacing: 0; line-height: 1.25; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq p { padding-bottom: 1.25rem; max-width: 62ch; color: var(--texto2); }
 
-/* closing call */
 .final { text-align: left; }
 .final-box { display: grid; gap: 1.5rem 3rem; align-items: center; padding: clamp(2rem, 5vw, 3.5rem); border-radius: 28px; background: var(--marca); color: var(--na-marca); }
 @media (min-width: 860px) { .final-box { grid-template-columns: minmax(0, 1.4fr) auto; } }
 .final-box p { margin-top: 0.8rem; font-size: 1.15rem; }
 .final-box .btn { background: var(--na-marca); color: var(--marca); }
 
-/* footer */
 .foot { padding-block: 2.5rem 3rem; border-top: 1px solid var(--divisor); color: var(--texto2); }
 .foot .wrap { display: grid; gap: 1rem; }
 .footer-nav { display: flex; flex-wrap: wrap; gap: 0.1rem 1.5rem; }
 .footer-nav a, .footer-nav button { display: inline-flex; align-items: center; min-height: 48px; }
 
-/* entrance on scroll — hidden only when JS is there to show it again */
 .rv { transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out); }
 .js .rv { opacity: 0; transform: translateY(12px); }
 .js .rv.in { opacity: 1; transform: none; }
@@ -373,11 +351,6 @@ html[lang="zh-CN"] h2 { letter-spacing: 0; line-height: 1.25; }
   .js .rv { opacity: 1; transform: none; }
 }
 
-/* ============================================================
-   Interactive layer. Built by pv.js: with JS off none of this exists.
-   ============================================================ */
-
-/* hero: the lens */
 .hero { position: relative; isolation: isolate; overflow: clip; }
 .hero > .wrap { position: relative; z-index: 1; }
 .lens { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
@@ -401,14 +374,13 @@ html[lang="zh-CN"] h2 { letter-spacing: 0; line-height: 1.25; }
 .lens-tag[data-z="livre"] { color: var(--livre); border-color: var(--livre); }
 .lens-tag[data-z="atencao"] { color: var(--atencao); border-color: var(--atencao); }
 .lens-tag[data-z="guia"] { color: var(--guia); border-color: var(--guia); }
-/* the words stay legible when the lens passes behind them */
+
 .hero h1, .hero-sub, .eyebrow, .soon { position: relative; text-shadow: 0 0 14px var(--fundo), 0 0 3px var(--fundo); }
 .lens-note {
   position: relative; z-index: 1; max-width: 1180px; margin: 2.2rem auto 0;
   padding-inline: clamp(1.25rem, 4vw, 2.5rem); color: var(--texto2); text-shadow: 0 0 10px var(--fundo);
 }
 
-/* map: route, walker, reports */
 .sim-screen { position: relative; }
 .sim-route, .sim-trail { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .sim-route { stroke: var(--contorno); stroke-width: 3; stroke-dasharray: 1 8; }
@@ -483,8 +455,6 @@ html[lang="zh-CN"] h2 { letter-spacing: 0; line-height: 1.25; }
   .lg.is-here:hover { border-color: var(--c); }
 }
 
-/* scroll-driven, where the browser can: the slang term comes into focus and
-   the three steps draw their own line. Older browsers show the static page. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .entry-term { animation: pv-focus linear both; animation-timeline: view(); animation-range: entry 15% cover 38%; }
@@ -509,9 +479,6 @@ html[lang="zh-CN"] h2 { letter-spacing: 0; line-height: 1.25; }
 }
 @media print { .lens, .lens-note, .sim-walk, .sim-tools, .sim-status, .sim-toast, .sim-banner { display: none; } }
 
-/* ============================================================
-   Rio: hills, tappable phone, the day told by the scroll, the waves
-   ============================================================ */
 .hills path { stroke: none; }
 .hills-hero { position: absolute; left: 0; right: 0; bottom: 0; top: auto !important; width: 100%; height: min(44%, 340px) !important; }
 .hills-hero .hills-back path { fill: var(--sup1); opacity: 0.6; }
@@ -519,7 +486,6 @@ html[lang="zh-CN"] h2 { letter-spacing: 0; line-height: 1.25; }
 .hills-hero .hills-near path { fill: var(--sup2); }
 .hills .hills-cable { fill: none; stroke: var(--contorno); stroke-width: 1.5; }
 
-/* the one orchestrated page-load moment */
 .hero-in .wrap > div:first-child > * { animation: pv-rise 0.7s var(--ease-out) both; }
 .hero-in .wrap > div:first-child > *:nth-child(2) { animation-delay: 0.06s; }
 .hero-in .wrap > div:first-child > *:nth-child(3) { animation-delay: 0.12s; }
@@ -532,7 +498,6 @@ html[lang="zh-CN"] h2 { letter-spacing: 0; line-height: 1.25; }
 @keyframes pv-phone { from { opacity: 0; translate: 0 36px; } to { opacity: 1; translate: 0 0; } }
 @keyframes pv-fade { from { opacity: 0; } to { opacity: 1; } }
 
-/* the phone that opens */
 .ph-screen { position: relative; }
 .tiles button.tile {
   width: 100%; color: var(--texto); font: inherit; font-size: 1rem; font-weight: 700; line-height: 1.2; text-align: left; cursor: pointer; align-items: flex-start;
@@ -552,7 +517,6 @@ html[lang="zh-CN"] h2 { letter-spacing: 0; line-height: 1.25; }
 .ph-list li, .st-list li { padding-block: 0.7rem; border-bottom: 1px solid var(--divisor); font-size: 1rem; line-height: 1.3; }
 @media (hover: hover) and (pointer: fine) { .tiles button.tile:hover { border-color: var(--contorno); } .tiles button.tile-main:hover { border-color: var(--texto); } }
 
-/* a day in Rio */
 #como.has-story { padding-bottom: 0; }
 #como.has-story .steps-as-story {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
@@ -648,7 +612,6 @@ html[lang="zh-CN"] h2 { letter-spacing: 0; line-height: 1.25; }
 }
 @media print { .story, .waves, .hills, .ph-panel { display: none; } #como.has-story .steps-as-story { position: static; width: auto; height: auto; clip-path: none; } }
 
-/* the page closes at night, on the same hills */
 .final-night { position: relative; overflow: clip; isolation: isolate; padding-bottom: clamp(9rem, 22vw, 16rem); background: linear-gradient(var(--fundo), #0D1630); border-top: 0; }
 .final-night > .wrap { position: relative; z-index: 1; }
 .hills-final, .final-lights { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(120px, 24vw, 280px); z-index: 0; }
@@ -660,11 +623,9 @@ html[lang="zh-CN"] h2 { letter-spacing: 0; line-height: 1.25; }
 .foot { background: #070D1F; color: #A9BEC6; border-top: 0; position: relative; }
 .foot a, .foot button { color: #EDF3F5; }
 
-/* the same word lights up across the four columns */
 .tongue li { border-radius: 6px; transition: background-color 0.15s ease, color 0.15s ease; cursor: default; }
 .tongue li.is-cross { background: var(--marca); color: var(--na-marca); padding-inline: 0.45rem; margin-inline: -0.45rem; }
 
-/* questions open instead of jumping, where the browser allows it */
 @supports (interpolate-size: allow-keywords) {
   .faq { interpolate-size: allow-keywords; }
   .faq details::details-content { block-size: 0; overflow: clip; transition: block-size 0.22s var(--ease-out), content-visibility 0.22s allow-discrete; }
@@ -675,10 +636,8 @@ html[lang="zh-CN"] h2 { letter-spacing: 0; line-height: 1.25; }
 }
 @media print { .hills-final, .final-lights { display: none; } .final-night { padding-bottom: 0; background: none; } }
 
-/* hint below the tiles of the hero phone */
 .ph-tap { padding: 0.9rem 0.9rem 1.1rem; color: var(--texto2); font-size: 1rem; text-align: center; }
 
-/* the promenade's waves: always black and white stone, in either theme */
 .waves { position: relative; overflow: hidden; height: clamp(120px, 16vw, 220px); background: #E9E4D8; border-top: 1px solid var(--divisor); }
 .waves svg { position: absolute; top: 0; left: 0; width: 200%; height: 100%; will-change: transform; }
 .wave-light { fill: #E9E4D8; }

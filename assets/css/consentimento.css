@@ -1,7 +1,4 @@
-/* ============================================================
-   TEVOX — Aviso de cookies (ver assets/js/consentimento.js)
-   Usa os tokens de style.css, com fallback.
-   ============================================================ */
+
 
 .consent {
   position: fixed;
@@ -28,7 +25,7 @@
   .consent {
     animation: consent-in 0.3s var(--ease, ease-out) both;
   }
-  /* sai pelo mesmo caminho por onde entrou (classe posta por consentimento.js) */
+
   .consent.is-leaving {
     animation: consent-out 0.2s var(--ease, ease-out) both;
     pointer-events: none;
@@ -103,7 +100,7 @@
 
 .consent-link {
   display: inline-block;
-  padding: 12px 0; /* alvo de 48px de altura */
+  padding: 12px 0;
   color: var(--accent, #5cc8e0);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -120,7 +117,6 @@
   margin-top: 8px;
 }
 
-/* Aceitar e Recusar com o mesmo peso visual (Guia ANPD) */
 .consent-btn {
   flex: 1 1 160px;
   min-height: 48px;
@@ -155,7 +151,6 @@
   border-radius: 999px;
 }
 
-/* Botão "Preferências de cookies" no rodapé, com cara de link do rodapé */
 .consent-footer-btn {
   display: inline-flex;
   align-items: center;

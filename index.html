@@ -73,11 +73,9 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
   </noscript>
 
-  <!-- marks JS as running, so .reveal only hides content when something will show it again -->
   <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="assets/css/style.css" />
 
-  <!-- Google Analytics so depois do "Aceitar" (LGPD/ANPD): ver assets/js/consentimento.js -->
   <link rel="stylesheet" href="/assets/css/consentimento.css" />
   <script src="/assets/js/consentimento.js" defer></script>
 </head>
@@ -117,7 +115,6 @@
     </a>
   </nav>
 
-  <!-- Trilho da constelação: cada seção com o desenho da forma que o campo assume nela -->
   <nav class="rail" id="rail" aria-label="Seções da página">
     <span class="rail-track" aria-hidden="true"><span class="rail-fill" id="railFill"></span></span>
     <a class="rail-item" href="#top" data-section="top">
@@ -144,7 +141,6 @@
 
   <main id="top">
 
-    <!-- ============ HERO ============ -->
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
@@ -205,7 +201,6 @@
       </div>
     </section>
 
-    <!-- ============ SOBRE ============ -->
     <section id="sobre">
       <div class="wrap about-grid">
         <div class="about-copy reveal">
@@ -249,7 +244,6 @@
       </div>
     </section>
 
-    <!-- ============ SERVIÇOS ============ -->
     <section id="servicos">
       <div class="wrap">
         <div class="section-head reveal">
@@ -300,7 +294,6 @@
       </div>
     </section>
 
-    <!-- ============ PROJETOS ============ -->
     <section id="projetos">
       <div class="wrap">
         <div class="section-head reveal">
@@ -343,7 +336,6 @@
       </div>
     </section>
 
-    <!-- ============ CONTATO ============ -->
     <section id="contato">
       <div class="wrap contact-grid">
         <div class="contact-info reveal">
@@ -433,10 +425,6 @@
 
   <script src="assets/js/main.js"></script>
   <script>
-    /* Load the constellation wherever it can actually run. Phones get a lighter
-       field (see scene.js) and the fetch waits for first paint, so the hero is
-       never held up by 600 KB of Three.js. Reduced motion, Save-Data and
-       low-memory devices keep the static hero and download nothing. */
     (function () {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       var conn = navigator.connection || {};

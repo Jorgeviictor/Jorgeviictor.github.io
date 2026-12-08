@@ -5,7 +5,6 @@
   var navToggle = document.getElementById("navToggle");
   var mobileNav = document.getElementById("mobileNav");
 
-  // Sticky header — adds a border/background once the page scrolls
   function onScroll() {
     if (window.scrollY > 8) {
       header.classList.add("is-scrolled");
@@ -16,7 +15,6 @@
   document.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  // Mobile nav toggle
   navToggle.addEventListener("click", function () {
     var isOpen = navToggle.getAttribute("aria-expanded") === "true";
     navToggle.setAttribute("aria-expanded", String(!isOpen));
@@ -34,7 +32,6 @@
     });
   });
 
-  // Scroll-reveal for sections marked with .reveal
   var revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && revealEls.length) {
     var observer = new IntersectionObserver(
@@ -57,9 +54,6 @@
     });
   }
 
-  // Section rail — marks the section crossing mid-screen and fills the track
-  // with page progress. One rAF per scroll burst; display:none below 1100px
-  // costs nothing beyond the listener.
   var rail = document.getElementById("rail");
   if (rail) {
     var railFill = document.getElementById("railFill");
@@ -92,7 +86,6 @@
     updateRail();
   }
 
-  // Contact form — client-side validation, then AJAX submit to Formspree.
   var form = document.getElementById("contactForm");
   var status = document.getElementById("formStatus");
 

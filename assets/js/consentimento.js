@@ -1,15 +1,9 @@
-/* ============================================================
-   TEVOX — Aviso de cookies (consentimento LGPD)
-   Nada do Google Analytics é carregado antes do "Aceitar":
-   o gtag.js só é inserido na página depois do consentimento.
-   Guia ANPD "Cookies e proteção de dados pessoais" (2022).
-   ============================================================ */
 (function () {
   "use strict";
 
   var GA_ID = "G-VL9RES16C8";
   var STORAGE_KEY = "tevox-consentimento";
-  var VERSION = 1; // aumente quando mudar a finalidade/ferramentas: o aviso volta a aparecer
+  var VERSION = 1;
 
   var TEXTS = {
     pt: {
@@ -83,8 +77,6 @@
   var banner = null;
   var lastTrigger = null;
 
-  /* ---------- armazenamento da escolha ---------- */
-
   function readChoice() {
     try {
       var raw = window.localStorage.getItem(STORAGE_KEY);
@@ -105,11 +97,8 @@
         JSON.stringify({ v: VERSION, analytics: value, date: new Date().toISOString() })
       );
     } catch (e) {
-      /* sem armazenamento (aba privada etc.): a escolha vale só nesta página */
     }
   }
-
-  /* ---------- Google Analytics (só depois do consentimento) ---------- */
 
   function loadAnalytics() {
     window["ga-disable-" + GA_ID] = false;
@@ -149,7 +138,6 @@
       return /^_ga($|_)/.test(n) || n === "_gid" || /^_gat/.test(n);
     });
     if (!names.length) return;
-    // apaga no host atual e em cada domínio pai (ex.: tevox.co e .tevox.co)
     var parts = location.hostname.split(".");
     var domains = [""];
     for (var i = 0; i < parts.length - 1; i++) {
@@ -162,8 +150,6 @@
       });
     });
   }
-
-  /* ---------- aviso ---------- */
 
   function el(tag, attrs, text) {
     var node = document.createElement(tag);
@@ -221,7 +207,6 @@
     });
 
     root.addEventListener("keydown", function (ev) {
-      // Esc fecha só quando já existe uma escolha (reabertura pelo rodapé)
       if ((ev.key === "Escape" || ev.key === "Esc") && readChoice()) {
         ev.preventDefault();
         hideBanner();
@@ -234,7 +219,6 @@
   function showBanner(fromTrigger) {
     hideBanner(true);
     banner = buildBanner(readChoice());
-    // primeiro elemento do body: é o primeiro item na ordem de tabulação
     document.body.insertBefore(banner, document.body.firstChild);
     document.documentElement.classList.add("has-consent-banner");
     if (fromTrigger) {
@@ -247,8 +231,6 @@
     if (!banner) return;
     var old = banner;
     banner = null;
-    // fechar pelo usuário: anima a saída (200ms, ver consentimento.css) e só
-    // então remove; trocar de aviso (silent) ou movimento reduzido remove na hora
     if (!silent && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
       old.classList.add("is-leaving");
       old.setAttribute("aria-hidden", "true");
@@ -276,8 +258,6 @@
     hideBanner();
   }
 
-  /* ---------- link "Preferências de cookies" no rodapé ---------- */
-
   function addFooterTrigger() {
     var existing = document.querySelectorAll("[data-consent-open]");
     if (!existing.length) {
@@ -293,14 +273,11 @@
     });
   }
 
-  /* ---------- início ---------- */
-
   function init() {
     var choice = readChoice();
     if (choice && choice.analytics === "granted") {
       loadAnalytics();
     } else {
-      // sem escolha válida ou recusado: nada do GA e limpa cookies antigos
       window["ga-disable-" + GA_ID] = true;
       deleteAnalyticsCookies();
       if (!choice) showBanner(null);

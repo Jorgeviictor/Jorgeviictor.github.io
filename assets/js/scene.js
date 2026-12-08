@@ -1,11 +1,3 @@
-/* ============================================================
-   TEVOX — Constelação
-   Fixed particle field behind the whole page. The cloud
-   reorganises into five formations, one per section:
-   hero · sobre · servicos · projetos · contato.
-   Runs anywhere WebGL does. Phones get a lighter field — fewer points,
-   fewer links, DPR capped at 1. Reduced motion keeps the static hero.
-   ============================================================ */
 (function () {
   "use strict";
 
@@ -25,8 +17,6 @@
     return;
   }
 
-  // Only worth running with real GPU acceleration — bail on software renderers
-  // (SwiftShader / llvmpipe / Microsoft Basic Render) and keep the static hero.
   try {
     var gl = renderer.getContext();
     var info = gl.getExtension("WEBGL_debug_renderer_info");
@@ -35,7 +25,7 @@
       renderer.dispose();
       return;
     }
-  } catch (e2) { /* keep going if the probe isn't available */ }
+  } catch (e2) { }
 
   document.documentElement.classList.add("scene-on");
 
@@ -51,9 +41,6 @@
   var group = new THREE.Group();
   scene.add(group);
 
-  // A portrait phone sees a far narrower slice of the scene than a desktop
-  // window, so a formation would land mostly off-screen. Shrink the field
-  // on narrow aspects and it still reads as a shape.
   function fitGroup() {
     var a = camera.aspect;
     group.scale.setScalar(a >= 1.3 ? 1 : Math.max(0.6, a / 1.3));
@@ -133,7 +120,6 @@
     return a;
   }
 
-  // order matches the sections: hero, sobre, servicos, projetos, contato
   var forms = [fSphere(), fLayers(), fDome(), fLattice(), fBand()];
   var formColors = ["#37dcdc", "#4fe0c6", "#33d2e8", "#3bd9cd", "#5aa8ff"]
     .map(function (c) { return new THREE.Color(c); });
@@ -153,9 +139,6 @@
   }));
   group.add(pts);
 
-  // ---- a network, not scratches: a few bright hub stars, each wired to its
-  // nearest neighbours in every formation. Links fade with length, so a
-  // stretched link (mid-morph) dims out instead of slicing across the page.
   var HUB = small ? 28 : 72, PER_HUB = small ? 4 : 4;
   var LP = HUB * PER_HUB;
   var MAX_LINK = 0.95;
@@ -182,7 +165,6 @@
   }
   var wires = forms.map(wire);
 
-  // two link sets (outgoing and incoming formation) cross-fade during a morph
   var linePos = new Float32Array(LP * 2 * 6);
   var lineCol = new Float32Array(LP * 2 * 6);
   var lgeo = new THREE.BufferGeometry();
@@ -204,10 +186,8 @@
   }));
   group.add(hubs);
 
-  // ---- the visitor as a node: the field parts around the cursor and a few
-  // links reach out to it. Fine pointers only — touch has no resting cursor.
   var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  var off = new Float32Array(COUNT * 3);   // eased per-point push away from the cursor
+  var off = new Float32Array(COUNT * 3);
   var TETHERS = 7;
   var tetherPos = new Float32Array(TETHERS * 6);
   var tgeo = new THREE.BufferGeometry();
@@ -237,9 +217,6 @@
     window.addEventListener("blur", function () { mouse.on = false; });
   }
 
-  // ---- the 4 pillars: point i belongs to layer i % 4 (the same split the
-  // Sobre layers and the Contato clusters already use). Hovering a pillar
-  // card pulls its layer inward and lights it.
   var focus = -1, focusAmt = 0, shownFocus = -1;
   document.querySelectorAll("[data-pillar]").forEach(function (card) {
     var idx = +card.getAttribute("data-pillar");
@@ -250,7 +227,6 @@
   var tmpV = new THREE.Vector3(), camDir = new THREE.Vector3(), cursorL = new THREE.Vector3();
   var mvp = new THREE.Matrix4();
 
-  // ---- scroll position → progress 0..1 via section checkpoints ----
   var SECTIONS = ["hero", "sobre", "servicos", "projetos", "contato"];
   var marks = [0, 0, 0, 0, 0];
   function measure() {
@@ -279,7 +255,6 @@
   function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
   function tri(x, c, w) { return Math.max(0, 1 - Math.abs(x - c) / w); }
 
-  // ---- optional guided tour: only with #demo in the URL ----
   var kiosk = location.hash.toLowerCase().indexOf("demo") >= 0;
   var ATTRACT = kiosk && !reduce;
   var attractStart = 0, lastInteract = performance.now();
@@ -322,11 +297,8 @@
     var A = forms[seg], B = forms[seg + 1];
     var wob = reduce ? 0 : 1;
 
-    // place the field first, so this frame's matrices drive the cursor maths
     group.rotation.y = (reduce ? 0 : tAnim * 0.035) + p * Math.PI * 0.55;
     group.rotation.x = -0.05 + p * 0.1;
-    // wide screens: the hero sphere sits beside the headline, not behind it,
-    // then glides to centre as the page moves on
     var side = camera.aspect >= 1.3 ? 1.75 * (1 - ease(Math.min(1, p * 4))) : 0;
     group.position.x = side;
     camera.position.z = 7.4 - ease(p) * 1.4;
@@ -342,7 +314,6 @@
     var live = presence > 0.01;
     var e, R = 0.3, R2 = R * R, near = 0;
     if (live) {
-      // cursor → a point on the plane through the field's centre, in group space
       tmpV.set(mouse.x, mouse.y, 0.5).unproject(camera);
       camDir.copy(tmpV).sub(camera.position).normalize();
       var t = -camera.position.z / camDir.z;
@@ -362,7 +333,7 @@
         y += Math.cos(tAnim * 0.5 + i * 1.3) * 0.024;
       }
       if (shownFocus >= 0 && i % 4 === shownFocus) {
-        var k = 1 - 0.3 * focusAmt;   // the pillar's layer draws in toward the core
+        var k = 1 - 0.3 * focusAmt;
         x *= k; y *= k; z *= k;
       }
 
@@ -381,7 +352,7 @@
           tx = vx * push; ty = vy * push; tz = vz * push;
           if (near < TETHERS && fall > 0.35 && (i & 7) === 0) {
             tetherPos[near * 6] = cursorL.x; tetherPos[near * 6 + 1] = cursorL.y; tetherPos[near * 6 + 2] = cursorL.z;
-            tetherPos[near * 6 + 3] = i; // index for now; resolved after the push below
+            tetherPos[near * 6 + 3] = i;
             near++;
           }
         }
@@ -392,7 +363,6 @@
       cur[ix] = x + off[ix]; cur[ix + 1] = y + off[ix + 1]; cur[ix + 2] = z + off[ix + 2];
     }
 
-    // tethers: cursor → the points that just made room for it
     for (var n = 0; n < TETHERS; n++) {
       var o = n * 6;
       if (n < near) {
@@ -412,12 +382,10 @@
     var rr = cA.r + (cB.r - cA.r) * fe;
     var gg = cA.g + (cB.g - cA.g) * fe;
     var bl = cA.b + (cB.b - cA.b) * fe;
-    // ease the field down over the dense sections (Serviços, Contato)
     var dim = 1 - 0.35 * tri(p, 0.5, 0.14) - 0.45 * tri(p, 1, 0.16);
     var lit = 1 + 2 * focusAmt, unlit = 1 - 0.6 * focusAmt;
     for (var j = 0; j < COUNT; j++) {
       var wj = bright[j] * dim;
-      // the lit layer also escapes the section dimming, so it reads through the cards
       if (shownFocus >= 0) wj = (j % 4 === shownFocus) ? bright[j] * (dim + (1 - dim) * focusAmt) * lit : wj * unlit;
       col[j * 3] = rr * wj; col[j * 3 + 1] = gg * wj; col[j * 3 + 2] = bl * wj;
     }
@@ -443,7 +411,6 @@
     lgeo.attributes.position.needsUpdate = true;
     lgeo.attributes.color.needsUpdate = true;
 
-    // hubs: brighter, larger stars at the head of each cluster of links
     for (var hb = 0; hb < HUB; hb++) {
       var h3 = hb * 3;
       hubPos[h3] = cur[h3]; hubPos[h3 + 1] = cur[h3 + 1]; hubPos[h3 + 2] = cur[h3 + 2];
@@ -461,9 +428,6 @@
     renderer.render(scene, camera);
   }
 
-  // Mobile browsers fire resize every time the URL bar slides in or out.
-  // Skip those height-only nudges — reallocating the drawing buffer mid-scroll
-  // is what makes a phone stutter. Rotation and real resizes still get through.
   var lastW = window.innerWidth, lastH = window.innerHeight;
   function onResize() {
     var w = window.innerWidth, h = window.innerHeight;
